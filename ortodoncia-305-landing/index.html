@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Ortodoncia 305 — Landing page v19 (preview)
+<!-- Ortodoncia 305 — Landing page v20 (preview)
      Home largo y completo 2026-11-25: Daniel pidió juntar TODO lo que
      había en las varias páginas del sitio completo en un solo Home con
      sentido — cada sección muestra algo y todas juntas hacen que el cliente
@@ -13,11 +13,12 @@
           (scrollIntoView behavior:smooth) al tocar un enlace: el CSS solo
           no basta si el teléfono tiene "reducir movimiento" activado y
           entonces salta en vez de deslizar.
-       2. BANNER DE OFERTAS rehecho en HTML (v19, pedido de Beatriz
-          2026-11-27): las mismas ofertas del banner original
-          (promotions/banner2.jpg) SIN "Summer Savings" y SIN fecha de
-          vencimiento, a ANCHO COMPLETO y ARRIBA de la página (bajo el
-          header, antes del hero) para que se vean al entrar. Sin bloque
+       2. BANNER DE OFERTAS con la FOTO original editada (v20, pedido de
+          Daniel 2026-11-27): la misma foto del banner original
+          (promotions/banner2.jpg) con el "Summer Savings" y la línea
+          "Offers expire September 30, 2025" borrados por edición
+          (assets/IMG-20261128-WA4821.jpg, solo landing); a ANCHO COMPLETO y
+          ARRIBA de la página (bajo el header, antes del hero). Sin bloque
           "Special offers" arriba: la oferta vive en el banner y en la
           sección Offers.
        3. Hero con carrusel de 4 fotos (Home.jsx).
@@ -84,11 +85,21 @@
      con el texto de la AAO (primera evaluación a los 7 años); FAQ de
      duración completada (18 a 24 meses promedio); FAQ de primera
      visita completada (rayos X sin costo); foto del Dr. Murillo nueva
-     (assets/doctor-murillo-nuevo.jpg, solo landing); la tarjeta Braces
+     (assets/IMG-20261128-WA2799.jpg, solo landing); la tarjeta Braces
      conserva su foto original (decisión de Daniel 2026-11-27: se
      deja el modelo plástico hasta que Beatriz pida cambiarla); galería con los 8
      casos; foto de la fachada en Contacto recorrida a la derecha
      (object-position) para que se vea el nombre completo de la oficina.
+     CAMBIOS v20 (2026-11-27, Daniel, SOLO esta landing): el banner en HTML
+     de la v19 se cambia por la FOTO del banner original editada
+     (assets/IMG-20261128-WA4821.jpg): misma foto, sin el "Summer Savings" y
+     sin la línea "Offers expire September 30, 2025" (borrados por
+     edición de imagen; el resto de la foto está intacto). El banner
+     original promotions/banner2.jpg NO se toca (sigue archivado en el
+     sitio principal como "Previous promotion · September 2025").
+     2026-11-28: Daniel subió las dos fotos con los nombres que les puso
+     WhatsApp (retrato WA2799, banner WA4821); el index apunta a esos
+     nombres.
      Todo el contenido es REAL de la web v1.2 y del sitio viejo. Formulario:
      mismo contrato que src/mailService.js. -->
 <html lang="en">
@@ -182,18 +193,10 @@
     .btn-call{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;background:var(--brand-600);padding:.5rem .75rem;font-size:.75rem;font-weight:600;color:#fff;text-decoration:none;box-shadow:0 4px 12px rgb(0 96 176/.3);transition:transform .2s,background .2s;white-space:nowrap}
     @media(min-width:640px){.btn-call{padding:.5rem 1rem;font-size:.875rem}}
     .btn-call:hover{transform:translateY(-2px);background:var(--brand-700)}
-    /* Banner de ofertas en HTML, a ancho completo, arriba de la página (v19, Beatriz 2026-11-27) */
-    .offer-banner{display:block;background:linear-gradient(180deg,#0b63b8 0%,#084e96 100%);color:#fff;text-decoration:none}
-    .offer-banner-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;padding:.9rem 1.5rem}
-    .ob-side{font-weight:900;font-size:clamp(1.3rem,2.6vw,2.2rem);line-height:1.02;color:#aad03c;text-transform:uppercase;flex:none}
-    .ob-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:.55rem;min-width:0}
-    .ob-pill{background:#aad03c;color:#0a4a86;font-weight:800;font-size:.72rem;letter-spacing:.06em;padding:.28rem .9rem;border-radius:999px;text-transform:uppercase;text-align:center}
-    .ob-offers{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap}
-    .ob-offer{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.15rem 1.1rem}
-    .ob-offer + .ob-offer{border-left:2px dashed rgb(255 255 255/.45)}
-    .ob-big{font-weight:900;font-size:clamp(1.05rem,2vw,1.6rem);line-height:1.1;text-transform:uppercase}
-    .ob-small{font-size:clamp(.68rem,1.2vw,.85rem);font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.95}
-    @media(max-width:900px){.ob-side{display:none}.ob-offer{padding:.3rem .7rem}.ob-offer + .ob-offer{border-left:0}}
+    /* Banner de ofertas con la foto editada, a ancho completo, sin redondear (v20, Daniel 2026-11-27) */
+    .banner-strip{margin:0}
+    .banner-strip a{display:block}
+    .banner-strip img{display:block;width:100%;height:auto}
     /* Hero (como Home.jsx) */
     .hero{background:var(--mist);padding:3rem 0 4rem}
     .hero-grid{display:grid;gap:2.5rem;align-items:center}
@@ -459,22 +462,10 @@
   </header>
 
   <main>
-    <!-- ============ BANNER DE OFERTAS (HTML, sin Summer Savings ni fecha — Beatriz 2026-11-27) ============ -->
-    <a class="offer-banner" href="#contact" aria-label="Current offers: $1,000 off Invisalign or braces, free retainer after treatment, free consultation with X-ray, 0% interest financing, braces starting at $99 down and $99 per month">
-      <span class="offer-banner-in">
-        <span class="ob-side" data-en="Get offer" data-es="Ver oferta">Get offer</span>
-        <span class="ob-center">
-          <span class="ob-pill" data-en="0% interest financing available" data-es="Financiamiento al 0% de interés disponible">0% interest financing available</span>
-          <span class="ob-offers">
-            <span class="ob-offer"><span class="ob-big">$1,000 OFF</span><span class="ob-small" data-en="Invisalign® or braces" data-es="Invisalign® o brackets">Invisalign® or braces</span></span>
-            <span class="ob-offer"><span class="ob-big" data-en="Free" data-es="Gratis">Free</span><span class="ob-small" data-en="Retainer after treatment" data-es="Retenedor al terminar el tratamiento">Retainer after treatment</span></span>
-            <span class="ob-offer"><span class="ob-big" data-en="Free" data-es="Gratis">Free</span><span class="ob-small" data-en="Consultation with X-ray" data-es="Consulta con radiografía">Consultation with X-ray</span></span>
-            <span class="ob-offer"><span class="ob-small" data-en="Braces starting at just" data-es="Brackets desde solo">Braces starting at just</span><span class="ob-big">$99 DOWN &amp; $99/MONTH!</span></span>
-          </span>
-        </span>
-        <span class="ob-side" data-en="Claim offer" data-es="Reclamar oferta">Claim offer</span>
-      </span>
-    </a>
+    <!-- ============ BANNER DE OFERTAS (foto original editada, sin Summer Savings ni fecha — Daniel 2026-11-27) ============ -->
+    <div class="banner-strip">
+      <a href="#contact"><img src="assets/IMG-20261128-WA4821.jpg" alt="Current offers: $1,000 off Invisalign or braces, free retainer after treatment, free consultation with X-ray, 0% interest financing, braces starting at $99 down and $99 per month" loading="eager" /></a>
+    </div>
 
     <!-- ============ HOME ============ -->
     <section class="hero" id="home">
@@ -683,7 +674,7 @@
         </div>
         <div class="about-grid">
           <div class="reveal">
-            <img class="about-portrait" src="assets/doctor-murillo-nuevo.jpg" alt="Dr. Herbert Murillo, orthodontist" width="649" height="900" loading="lazy" />
+            <img class="about-portrait" src="assets/IMG-20261128-WA2799.jpg" alt="Dr. Herbert Murillo, orthodontist" width="649" height="900" loading="lazy" />
           </div>
           <div class="reveal">
             <h3 style="font-size:1.75rem">Dr. Herbert Murillo</h3>
