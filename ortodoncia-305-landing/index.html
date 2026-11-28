@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Ortodoncia 305 — Landing page v20 (preview)
+<!-- Ortodoncia 305 — Landing page v21 (preview)
      Home largo y completo 2026-11-25: Daniel pidió juntar TODO lo que
      había en las varias páginas del sitio completo en un solo Home con
      sentido — cada sección muestra algo y todas juntas hacen que el cliente
@@ -100,6 +100,13 @@
      2026-11-28: Daniel subió las dos fotos con los nombres que les puso
      WhatsApp (retrato WA2799, banner WA4821); el index apunta a esos
      nombres.
+     CAMBIOS v21 (2026-11-28, Daniel: la foto del retrato salía ESTIRADA en
+     el teléfono): la causa era la regla global img sin height:auto + los
+     atributos width/height del img, que dejaban el alto fijo en 900px
+     mientras el ancho se limitaba a 276px. Arreglo: height:auto en la
+     regla global img y en .about-portrait width:100%;height:auto;
+     aspect-ratio:649/900, así el retrato siempre guarda su proporción
+     (276×383). Sin cambiar el tamaño ni la foto.
      Todo el contenido es REAL de la web v1.2 y del sitio viejo. Formulario:
      mismo contrato que src/mailService.js. -->
 <html lang="en">
@@ -132,7 +139,7 @@
     html{scroll-behavior:smooth;scroll-padding-top:7rem}
     body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
     main{overflow-x:clip}
-    img{max-width:100%;display:block}
+    img{max-width:100%;height:auto;display:block}
     a{color:var(--brand-600)}
     h1,h2,h3{text-wrap:balance}
     p{text-wrap:pretty}
@@ -283,7 +290,7 @@
     /* About */
     .about-grid{display:grid;gap:2.5rem;align-items:center;margin-top:2.5rem}
     @media(min-width:1024px){.about-grid{grid-template-columns:2fr 3fr}}
-    .about-portrait{display:block;border-radius:18px;max-width:276px;margin:0 auto;box-shadow:0 18px 36px -18px rgb(6 38 57/.3)}
+    .about-portrait{display:block;width:100%;height:auto;aspect-ratio:649/900;border-radius:18px;max-width:276px;margin:0 auto;box-shadow:0 18px 36px -18px rgb(6 38 57/.3)}
     .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.75rem;text-align:center}
     .about-stat{border-radius:1rem;background:var(--brand-50);padding:1rem .75rem;border:1px solid var(--brand-100)}
     .about-stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--brand-700)}
