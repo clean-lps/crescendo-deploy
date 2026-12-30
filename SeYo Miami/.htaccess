@@ -1,0 +1,2 @@
+# Hostinger: muestra 404.html cuando la dirección no existe.
+ErrorDocument 404 /404.html
